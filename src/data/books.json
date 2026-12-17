@@ -1,0 +1,462 @@
+[
+ {
+  "id": "loud_storm",
+  "title": "Pip and the Very Loud Storm",
+  "description": "A small ghost finds out what brave really means.",
+  "coverMood": "sad",
+  "cover": {
+   "kind": "ghost",
+   "mood": "anxious",
+   "size": 140
+  },
+  "shelves": [
+   "courage",
+   "feelings",
+   "friendship"
+  ],
+  "pages": [
+   {
+    "text": "Pip was a very small ghost who lived at the top of a very tall hill. Pip liked warm socks, quiet mornings, and knowing what was going to happen next.",
+    "scene": "content",
+    "cast": [
+     {
+      "kind": "ghost",
+      "mood": "anxious",
+      "face": "content",
+      "size": 140
+     }
+    ],
+    "audio": "/audio/stories/loud_storm_1.m4a"
+   },
+   {
+    "text": "One night, the sky went BOOM. The windows shook. The spoons jumped in the drawer. Pip did not know that was going to happen next.",
+    "scene": "sad",
+    "cast": [
+     {
+      "kind": "ghost",
+      "mood": "anxious",
+      "size": 140
+     }
+    ],
+    "audio": "/audio/stories/loud_storm_2.m4a"
+   },
+   {
+    "text": "Pip hid under the blanket. Then under the bed. Then under the blanket under the bed. \"A brave ghost would not be hiding,\" Pip whispered, feeling even smaller.",
+    "scene": "numb",
+    "cast": [
+     {
+      "kind": "ghost",
+      "mood": "anxious",
+      "face": "overwhelmed",
+      "size": 110
+     }
+    ],
+    "audio": "/audio/stories/loud_storm_3.m4a"
+   },
+   {
+    "text": "Tap, tap. Somebody was at the door. It was Bo, the biggest ghost on the hill, dripping wet and holding a tiny candle. \"May I come in?\" asked Bo. \"I am scared of the storm.\"",
+    "scene": "lonely",
+    "cast": [
+     {
+      "kind": "ghost",
+      "mood": "anxious",
+      "size": 140
+     },
+     {
+      "kind": "ghost",
+      "mood": "calm",
+      "face": "content",
+      "size": 160
+     }
+    ],
+    "audio": "/audio/stories/loud_storm_4.m4a"
+   },
+   {
+    "text": "\"You?\" said Pip. \"But you are so big!\" Bo nodded. \"I am big, and I am scared. Both fit inside me at once.\" Pip thought about that for a long time.",
+    "scene": "lonely",
+    "cast": [
+     {
+      "kind": "ghost",
+      "mood": "anxious",
+      "face": "content",
+      "size": 140
+     },
+     {
+      "kind": "ghost",
+      "mood": "calm",
+      "face": "content",
+      "size": 160
+     }
+    ],
+    "audio": "/audio/stories/loud_storm_5.m4a"
+   },
+   {
+    "text": "So they sat together and counted. One, two, three, four... BOOM. One, two, three, four, five, six... boom. \"It is walking away,\" said Pip. \"It is only a storm going home.\"",
+    "scene": "sad",
+    "cast": [
+     {
+      "kind": "ghost",
+      "mood": "anxious",
+      "face": "content",
+      "size": 140
+     },
+     {
+      "kind": "ghost",
+      "mood": "calm",
+      "face": "content",
+      "size": 160
+     }
+    ],
+    "audio": "/audio/stories/loud_storm_6.m4a"
+   },
+   {
+    "text": "When the sky was quiet, Bo said, \"You were very brave.\" \"But I was frightened the whole time,\" said Pip. \"Yes,\" said Bo. \"And you still opened the door.\"",
+    "scene": "hopeful",
+    "cast": [
+     {
+      "kind": "ghost",
+      "mood": "anxious",
+      "face": "joyful",
+      "size": 140
+     },
+     {
+      "kind": "ghost",
+      "mood": "calm",
+      "face": "content",
+      "size": 160
+     }
+    ],
+    "audio": "/audio/stories/loud_storm_7.m4a"
+   },
+   {
+    "text": "Pip still likes warm socks and quiet mornings. And when the sky goes boom, Pip makes two cups of cocoa, lights a tiny candle, and leaves the door open. Just in case.",
+    "scene": "good",
+    "cast": [
+     {
+      "kind": "ghost",
+      "mood": "anxious",
+      "face": "joyful",
+      "size": 140
+     }
+    ],
+    "audio": "/audio/stories/loud_storm_8.m4a"
+   }
+  ]
+ },
+ {
+  "id": "sleepless_moon",
+  "title": "The Moon Who Couldn't Sleep",
+  "description": "A soft one for the end of the day.",
+  "coverMood": "lonely",
+  "cover": {
+   "kind": "ghost",
+   "mood": "lonely",
+   "face": "calm",
+   "size": 140
+  },
+  "shelves": [
+   "bedtime",
+   "kindness"
+  ],
+  "pages": [
+   {
+    "text": "Every night the Moon stayed awake so that everyone else could sleep. The owls, the boats, the bakers, the babies. But nobody had ever asked how the Moon was sleeping.",
+    "scene": "lonely",
+    "cast": [
+     {
+      "kind": "ghost",
+      "mood": "lonely",
+      "face": "content",
+      "size": 160
+     }
+    ],
+    "audio": "/audio/stories/sleepless_moon_1.m4a"
+   },
+   {
+    "text": "\"I am a little bit tired,\" said the Moon one evening, very quietly, the way you say something you hope somebody will hear.",
+    "scene": "lonely",
+    "cast": [
+     {
+      "kind": "ghost",
+      "mood": "lonely",
+      "size": 160
+     }
+    ],
+    "audio": "/audio/stories/sleepless_moon_2.m4a"
+   },
+   {
+    "text": "Far below, Mori was watering the night flowers. Mori heard. Mori is good at hearing quiet things. \"Would you like to rest for a while?\" called Mori.",
+    "scene": "content",
+    "cast": [
+     {
+      "kind": "mori"
+     },
+     {
+      "kind": "flower",
+      "type": "tulip",
+      "mood": "loved",
+      "size": 140
+     }
+    ],
+    "audio": "/audio/stories/sleepless_moon_3.m4a"
+   },
+   {
+    "text": "\"I cannot,\" said the Moon. \"It will be dark if I close my eyes.\" Mori looked around the garden, and had a small, glowing sort of idea.",
+    "scene": "lonely",
+    "cast": [
+     {
+      "kind": "ghost",
+      "mood": "lonely",
+      "size": 120
+     },
+     {
+      "kind": "mori"
+     }
+    ],
+    "audio": "/audio/stories/sleepless_moon_4.m4a"
+   },
+   {
+    "text": "Mori knocked on every door. \"Could you leave a light on tonight? Only a little one. It is for a friend.\" And one by one, the windows began to glow.",
+    "scene": "good",
+    "cast": [
+     {
+      "kind": "ghost",
+      "mood": "good",
+      "face": "content",
+      "size": 110
+     },
+     {
+      "kind": "mori"
+     },
+     {
+      "kind": "ghost",
+      "mood": "loved",
+      "face": "content",
+      "size": 110
+     }
+    ],
+    "audio": "/audio/stories/sleepless_moon_5.m4a"
+   },
+   {
+    "text": "A candle here. A lamp over there. A child with a torch under a blanket. From high above, it looked as if somebody had spilled the stars.",
+    "scene": "joyful",
+    "cast": [
+     {
+      "kind": "ghost",
+      "mood": "hopeful",
+      "size": 104
+     },
+     {
+      "kind": "ghost",
+      "mood": "grateful",
+      "size": 104
+     },
+     {
+      "kind": "ghost",
+      "mood": "proud",
+      "size": 104
+     }
+    ],
+    "audio": "/audio/stories/sleepless_moon_6.m4a"
+   },
+   {
+    "text": "\"Oh,\" said the Moon. \"You can hold the dark without me, just for tonight.\" And the Moon pulled up a cloud, soft and grey, all the way to the chin.",
+    "scene": "lonely",
+    "cast": [
+     {
+      "kind": "ghost",
+      "mood": "lonely",
+      "face": "calm",
+      "size": 160
+     }
+    ],
+    "audio": "/audio/stories/sleepless_moon_7.m4a"
+   },
+   {
+    "text": "So if the Moon is not there one night, do not worry. It is only resting. And if you are tired too, you may put everything down. Somebody has left a light on for you.",
+    "scene": "calm",
+    "cast": [
+     {
+      "kind": "mori"
+     },
+     {
+      "kind": "ghost",
+      "mood": "calm",
+      "size": 140
+     }
+    ],
+    "audio": "/audio/stories/sleepless_moon_8.m4a"
+   }
+  ]
+ },
+ {
+  "id": "late_seed",
+  "title": "The Seed Who Was Late",
+  "description": "For anyone who feels behind everybody else.",
+  "coverMood": "calm",
+  "cover": {
+   "kind": "flower",
+   "type": "daisy",
+   "mood": "joyful",
+   "size": 170
+  },
+  "shelves": [
+   "nature",
+   "feelings",
+   "kindness"
+  ],
+  "pages": [
+   {
+    "text": "In a row of twelve seeds, eleven popped up on the very first warm day of spring. The twelfth seed stayed under the ground, listening to all the cheering.",
+    "scene": "calm",
+    "cast": [
+     {
+      "kind": "flower",
+      "type": "tulip",
+      "mood": "loved",
+      "size": 120
+     },
+     {
+      "kind": "flower",
+      "type": "cosmos",
+      "mood": "content",
+      "size": 130
+     },
+     {
+      "kind": "flower",
+      "type": "blossom",
+      "mood": "hopeful",
+      "size": 115
+     }
+    ],
+    "audio": "/audio/stories/late_seed_1.m4a"
+   },
+   {
+    "text": "\"I am late,\" thought the seed. \"I must be doing it wrong.\" It pushed hard. Nothing happened. It pushed harder. Nothing happened, but with a headache.",
+    "scene": "exhausted",
+    "cast": [
+     {
+      "kind": "ghost",
+      "mood": "grateful",
+      "face": "sad",
+      "size": 100
+     }
+    ],
+    "audio": "/audio/stories/late_seed_2.m4a"
+   },
+   {
+    "text": "A worm came past, in no hurry at all. \"What are you doing?\" asked the worm. \"Failing,\" said the seed. \"Funny,\" said the worm. \"From here it looks like growing.\"",
+    "scene": "exhausted",
+    "cast": [
+     {
+      "kind": "ghost",
+      "mood": "grateful",
+      "face": "unsure",
+      "size": 100
+     },
+     {
+      "kind": "ghost",
+      "mood": "loved",
+      "face": "content",
+      "size": 84
+     }
+    ],
+    "audio": "/audio/stories/late_seed_3.m4a"
+   },
+   {
+    "text": "\"But I have nothing to show!\" said the seed. \"Look down,\" said the worm. And the seed looked down, and saw roots. Long, strong, curly roots, going on and on and on.",
+    "scene": "hopeful",
+    "cast": [
+     {
+      "kind": "ghost",
+      "mood": "grateful",
+      "face": "hopeful",
+      "size": 120
+     }
+    ],
+    "audio": "/audio/stories/late_seed_4.m4a"
+   },
+   {
+    "text": "Summer came, and it was hot. The tall, quick flowers bent their heads. Their roots were short, and the water was deep. The seed could reach it easily.",
+    "scene": "joyful",
+    "cast": [
+     {
+      "kind": "flower",
+      "type": "tulip",
+      "mood": "numb",
+      "size": 110
+     },
+     {
+      "kind": "flower",
+      "type": "cosmos",
+      "mood": "numb",
+      "size": 110
+     }
+    ],
+    "audio": "/audio/stories/late_seed_5.m4a"
+   },
+   {
+    "text": "So the seed shared. It passed the water along, root to root, the way you pass a note to a friend. All along the row, eleven heads lifted up again.",
+    "scene": "grateful",
+    "cast": [
+     {
+      "kind": "flower",
+      "type": "tulip",
+      "mood": "loved",
+      "size": 120
+     },
+     {
+      "kind": "ghost",
+      "mood": "grateful",
+      "size": 100
+     },
+     {
+      "kind": "flower",
+      "type": "cosmos",
+      "mood": "content",
+      "size": 120
+     }
+    ],
+    "audio": "/audio/stories/late_seed_6.m4a"
+   },
+   {
+    "text": "And on an ordinary Tuesday, when nobody was watching, the seed popped up. It opened one petal. Then another. Then so many that the bees lost count.",
+    "scene": "good",
+    "cast": [
+     {
+      "kind": "flower",
+      "type": "daisy",
+      "mood": "joyful",
+      "size": 190
+     }
+    ],
+    "audio": "/audio/stories/late_seed_7.m4a"
+   },
+   {
+    "text": "\"You are so late!\" laughed the other flowers, and hugged it with their leaves. \"No,\" said the flower, quite gently. \"I am right on time. This is just when I happen.\"",
+    "scene": "calm",
+    "cast": [
+     {
+      "kind": "flower",
+      "type": "tulip",
+      "mood": "loved",
+      "size": 120
+     },
+     {
+      "kind": "flower",
+      "type": "daisy",
+      "mood": "joyful",
+      "size": 180
+     },
+     {
+      "kind": "flower",
+      "type": "cosmos",
+      "mood": "content",
+      "size": 125
+     }
+    ],
+    "audio": "/audio/stories/late_seed_8.m4a"
+   }
+  ]
+ }
+]

@@ -1,0 +1,167 @@
+[
+ {
+  "id": "exhausted",
+  "name": "Exhausted",
+  "description": "Running on empty, body and soul",
+  "validation": "You've been carrying a lot. Rest isn't something you have to earn.",
+  "color": "#AA9BC1",
+  "deep": "#3B304B",
+  "prompt": "What has been draining you most lately?",
+  "flower": "tulip",
+  "extra": false
+ },
+ {
+  "id": "anxious",
+  "name": "Anxious",
+  "description": "Mind racing, heart on alert",
+  "validation": "Your mind is trying to protect you. Let's slow it down together.",
+  "color": "#AD91ED",
+  "deep": "#493274",
+  "prompt": "What is your mind circling around?",
+  "flower": "cosmos",
+  "extra": true
+ },
+ {
+  "id": "sad",
+  "name": "Sad",
+  "description": "Carrying a quiet heaviness",
+  "validation": "It's okay to be sad. You don't have to explain it or fix it.",
+  "color": "#859FE5",
+  "deep": "#243C6E",
+  "prompt": "What is your heart holding today?",
+  "flower": "tulip",
+  "extra": true
+ },
+ {
+  "id": "numb",
+  "name": "Numb",
+  "description": "Far away from yourself",
+  "validation": "Feeling nothing is still a feeling. There's no hurry to come back.",
+  "color": "#8996AD",
+  "deep": "#404B5E",
+  "prompt": "What can you notice with your senses right now?",
+  "flower": "daisy",
+  "extra": false
+ },
+ {
+  "id": "unsure",
+  "name": "Unsure",
+  "description": "Looking for clarity in the fog",
+  "validation": "Not knowing is allowed. You can take one small step without a map.",
+  "color": "#BC9EE3",
+  "deep": "#64436E",
+  "prompt": "What feels unclear right now?",
+  "flower": "cosmos",
+  "extra": false
+ },
+ {
+  "id": "calm",
+  "name": "Calm",
+  "description": "Still water, steady ground",
+  "validation": "What a lovely place to be. Let's stay here a moment.",
+  "color": "#75BFAA",
+  "deep": "#205852",
+  "prompt": "What helped you arrive at this calm?",
+  "flower": "daisy",
+  "extra": false
+ },
+ {
+  "id": "content",
+  "name": "Content",
+  "description": "Quietly okay, soft in the chest",
+  "validation": "Okay is a beautiful thing to be. It counts.",
+  "color": "#A98AF6",
+  "deep": "#4D367A",
+  "prompt": "What small thing made today feel okay?",
+  "flower": "blossom",
+  "extra": false
+ },
+ {
+  "id": "good",
+  "name": "Good",
+  "description": "Light on your feet today",
+  "validation": "I love this for you. Let's keep a little of it.",
+  "color": "#DDB171",
+  "deep": "#78471F",
+  "prompt": "What is going well right now?",
+  "flower": "daisy",
+  "extra": false
+ },
+ {
+  "id": "loved",
+  "name": "Loved",
+  "description": "Held, seen and connected",
+  "validation": "You are easy to care about. I'm glad you can feel it today.",
+  "color": "#E589B8",
+  "deep": "#702447",
+  "prompt": "Who or what made you feel loved?",
+  "flower": "rose",
+  "extra": false
+ },
+ {
+  "id": "grateful",
+  "name": "Grateful",
+  "description": "Noticing the gifts around you",
+  "validation": "Noticing is a kind of magic. Let's write it down before it drifts.",
+  "color": "#D99286",
+  "deep": "#6E3B39",
+  "prompt": "Name three things you're grateful for, however small.",
+  "flower": "rose",
+  "extra": true
+ },
+ {
+  "id": "overwhelmed",
+  "name": "Overwhelmed",
+  "description": "Too much, all at once",
+  "validation": "That's a lot for one person. We only need to look at one piece.",
+  "color": "#CE8BCB",
+  "deep": "#692959",
+  "prompt": "What is taking up the most space right now?",
+  "flower": "blossom",
+  "extra": false
+ },
+ {
+  "id": "lonely",
+  "name": "Lonely",
+  "description": "Wishing someone were close",
+  "validation": "Feeling lonely means you care about connection. I'm glad you came here.",
+  "color": "#9298D9",
+  "deep": "#273562",
+  "prompt": "What kind of company do you wish you had right now?",
+  "flower": "cosmos",
+  "extra": false
+ },
+ {
+  "id": "hopeful",
+  "name": "Hopeful",
+  "description": "A little light up ahead",
+  "validation": "Hold on to that light. It belongs to you.",
+  "color": "#86BBDD",
+  "deep": "#245B6C",
+  "prompt": "What are you looking forward to?",
+  "flower": "blossom",
+  "extra": true
+ },
+ {
+  "id": "proud",
+  "name": "Proud",
+  "description": "Standing a bit taller",
+  "validation": "You did that. Take the compliment, even from yourself.",
+  "color": "#BC8BE7",
+  "deep": "#633288",
+  "prompt": "What are you proud of, big or small?",
+  "flower": "tulip",
+  "extra": true
+ },
+ {
+  "id": "joyful",
+  "name": "Joyful",
+  "description": "Bright all the way through",
+  "validation": "Oh, this is wonderful! Let's plant this one somewhere sunny.",
+  "color": "#EAA563",
+  "deep": "#85501C",
+  "prompt": "What made you smile today?",
+  "flower": "rose",
+  "extra": true
+ }
+]

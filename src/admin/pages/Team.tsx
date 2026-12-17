@@ -1,0 +1,21 @@
+import { Mail, Plus } from 'lucide-react';
+import { useState } from 'react';
+import type { Member, Role } from '../../data/types';
+import { ago, isEmail } from '../../lib/format';
+import { act, uid, useDb } from '../../store';
+import { Badge, Button, Confirm, Dialog, Field, Input, Menu, PageHead, Panel, Person, Select, Table, type Ask } from '../ui';
+
+const roles: Role[] = ['Super admin', 'Editor', 'Support', 'Analyst'];
+export default function Team() {
+  const db = useDb(), [adding, setAdding] = useState(false), [ask, setAsk] = useState<Ask | null>(null), areas = db.permissions['Super admin'];
+  const last = (m: Member) => m.role === 'Super admin' && db.team.filter((x) => x.role === 'Super admin' && x.status === 'active').length < 2;
+  return <><PageHead title="Team" note="Who can come in, and what they can change."><Button kind="main" icon={<Plus />} onClick={() => setAdding(true)}>Invite someone</Button></PageHead>
+    <Panel><Table rows={db.team} empty="Nobody yet." columns={[{ key: 'name', name: 'Person', cell: (m) => <Person name={m.name} sub={m.email} avatar={m.avatar} /> }, { key: 'role', name: 'Role', cell: (m) => <Select aria-label={`Role for ${m.name}`} value={m.role} disabled={last(m)} className="role" onChange={(e) => act(`Made ${m.name} ${e.target.value}`, 'Team', (d) => { d.team.find((x) => x.id === m.id)!.role = e.target.value as Role; })}>{roles.map((r) => <option key={r}>{r}</option>)}</Select> }, { key: 'state', name: 'State', small: true, cell: (m) => <Badge value={m.status} /> }, { key: 'seen', name: 'Last seen', small: true, cell: (m) => (m.status === 'invited' ? 'Not yet' : ago(m.lastSeen)) },
+      { key: 'more', name: '', right: true, cell: (m) => m.id !== 'a1' && !last(m) && <Menu label={`Actions for ${m.name}`} items={[m.status === 'invited' && { label: 'Send the invite again', icon: <Mail />, run: () => act(`Invited ${m.email} again`, 'Team', () => {}, { undo: false }) }, { label: 'Remove from the team', danger: true, run: () => setAsk({ title: `Remove ${m.name}?`, text: 'They lose access straight away.', yes: 'Remove', danger: true, run: () => act(`Removed ${m.name}`, 'Team', (d) => { d.team = d.team.filter((x) => x.id !== m.id); }) }) }]} /> }]} /></Panel>
+    <Panel title="What each role can change" note="Everyone on the team can look. Super admins can always do everything."><div className="table-wrap"><table className="perm"><thead><tr><th>Area</th>{roles.map((r) => <th key={r}>{r}</th>)}</tr></thead><tbody>{areas.map((a) => <tr key={a}><td>{a}</td>{roles.map((r) => { const on = db.permissions[r].includes(a); return <td key={r}><input type="checkbox" aria-label={`${r} can change ${a}`} checked={on} disabled={r === 'Super admin'} onChange={() => act(`${on ? 'Stopped' : 'Let'} ${r}s ${on ? 'changing' : 'change'} ${a}`, 'Team', (d) => { d.permissions[r] = on ? d.permissions[r].filter((x) => x !== a) : [...d.permissions[r], a]; })} /></td>; })}</tr>)}</tbody></table></div></Panel>
+    {adding && <Invite onClose={() => setAdding(false)} />}{ask && <Confirm ask={ask} onClose={() => setAsk(null)} />}</>;
+}
+function Invite({ onClose }: { onClose: () => void }) {
+  const db = useDb(), [name, setName] = useState(''), [email, setEmail] = useState(''), [role, setRole] = useState<Role>('Editor'), taken = db.team.some((m) => m.email.toLowerCase() === email.trim().toLowerCase());
+  return <Dialog title="Invite someone" onClose={onClose} footer={<><Button onClick={onClose}>Cancel</Button><Button kind="main" disabled={!name.trim() || !isEmail(email) || taken} onClick={() => { act(`Invited ${name.trim()}`, 'Team', (d) => d.team.push({ id: uid(), name: name.trim(), email: email.trim(), role, avatar: 'hopeful', status: 'invited', lastSeen: 0 })); onClose(); }}>Invite</Button></>}><Field label="Name"><Input autoFocus value={name} onChange={(e) => setName(e.target.value)} /></Field><Field label="Email" error={taken ? 'They\'re already on the team' : ''}><Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} /></Field><Field label="Role"><Select value={role} onChange={(e) => setRole(e.target.value as Role)}>{roles.map((r) => <option key={r}>{r}</option>)}</Select></Field><p className="note">This preview adds them to the list. No email is sent.</p></Dialog>;
+}
