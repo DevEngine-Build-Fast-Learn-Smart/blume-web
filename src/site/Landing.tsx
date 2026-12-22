@@ -1,5 +1,5 @@
 import { Check, ChevronDown, Pause, Play, Phone, RotateCcw, X } from 'lucide-react';
-import { AnimatePresence, motion, useScroll, useTransform } from 'motion/react';
+import { AnimatePresence, motion, MotionConfig, useScroll, useTransform } from 'motion/react';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Link } from 'react-router';
 import type { Book } from '../data/types';
@@ -12,6 +12,7 @@ import { PhoneDemo } from './PhoneDemo';
 import { GetApp } from './SiteLayout';
 import { StoryReader } from './StoryReader';
 import { withBase } from '../lib/base';
+import { Burst, Drifter, Fireflies, StarTrail, Wave, Words } from './Charm';
 
 const rise = { initial: { opacity: 0, y: 28 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: '-12%' }, transition: { duration: 0.7, ease: [0.05, 0.7, 0.1, 1] as const } };
 
@@ -19,7 +20,8 @@ const stars = Array.from({ length: 60 }, (_, i) => ({ left: `${(i * 61.8) % 100}
 
 function Hero() {
   const { site } = useDb();
-  const [id, setId] = useState('content');
+  const [id, setId] = useState('content'), [picked, setPicked] = useState(false);
+  const choose = (next: string) => { setId(next); setPicked(true); };
   const m = mood(id), ref = useRef<HTMLElement>(null), picker = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
   const drop = useTransform(scrollYProgress, [0, 1], [0, 160]), far = useTransform(scrollYProgress, [0, 1], [0, 90]), gone = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
@@ -30,31 +32,37 @@ function Hero() {
   return (
     <section ref={ref} className="hero" style={{ '--c': m.color, '--deep': m.deep } as CSSProperties}>
       <motion.div className="stars" style={{ y: far }} aria-hidden="true">{stars.map((s, i) => <i key={i} style={s} />)}</motion.div>
+      <motion.div className="moon" style={{ y: far }} aria-hidden="true"><i /></motion.div>
+      <i className="shoot" aria-hidden="true" /><i className="shoot two" aria-hidden="true" />
+      <i className="cloud" aria-hidden="true" /><i className="cloud two" aria-hidden="true" />
+      <Fireflies count={22} />
       <svg className="hill back" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 170C220 60 430 60 660 140S1130 220 1440 80V300H0Z" /></svg>
       <motion.div className="hero-words" style={{ y: drop, opacity: gone }}>
-        {site.bannerOn && site.banner && <p className="hero-note">{site.banner}</p>}
-        <h1>{site.headline}</h1>
-        <p>{site.sub}</p>
+        {site.bannerOn && site.banner && <motion.p className="hero-note" initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>{site.banner}</motion.p>}
+        <Words key={site.headline} as="h1" text={site.headline} now delay={0.15} />
+        <motion.p initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.75 }}>{site.sub}</motion.p>
       </motion.div>
       <div className="hero-stage">
-        <AnimatePresence mode="wait">
+        <div className="ghost-wrap"><div className="halo" aria-hidden="true" /><AnimatePresence mode="wait">
           <motion.div key={id} className="hero-ghost" initial={{ opacity: 0, y: 40, scale: 0.86 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -24, scale: 0.94 }} transition={{ duration: 0.28 }}>
             <Ghost id={id} size="100%" live follow title={`${m.name} ghost`} />
+            {picked && <Burst color={m.color} />}
           </motion.div>
-        </AnimatePresence>
-        <p className="hero-says" aria-live="polite"><strong>{m.name}.</strong> {m.validation}</p>
+        </AnimatePresence></div>
+        <AnimatePresence mode="wait"><motion.p key={id} className="hero-says" aria-live="polite" initial={{ opacity: 0, scale: 0.85, y: 10 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.92 }} transition={{ type: 'spring', stiffness: 320, damping: 22 }}><strong>{m.name}.</strong> {m.validation}</motion.p></AnimatePresence>
       </div>
       <svg className="hill front" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90C260 10 520 20 780 80S1240 130 1440 50V220H0Z" /></svg>
       <div ref={picker} className="picker" role="radiogroup" aria-label="How are you, really?">
-        {MOODS.map((x) => <button key={x.id} role="radio" aria-checked={x.id === id} tabIndex={x.id === id ? 0 : -1} onClick={() => setId(x.id)} onKeyDown={(e) => {
+        {MOODS.map((x) => <button key={x.id} role="radio" aria-checked={x.id === id} tabIndex={x.id === id ? 0 : -1} onClick={() => choose(x.id)} onKeyDown={(e) => {
           const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
           if (!step) return;
           e.preventDefault();
           const i = (MOODS.indexOf(x) + step + MOODS.length) % MOODS.length;
-          setId(MOODS[i].id);
+          choose(MOODS[i].id);
           (e.currentTarget.parentElement!.children[i] as HTMLElement).focus();
         }}><Ghost id={x.id} size={54} /><span>{x.name}</span></button>)}
       </div>
+      <StarTrail />
     </section>
   );
 }
@@ -146,7 +154,8 @@ function Stories() {
   if (!shelf.length) return null;
   return (
     <section id="stories" className="stories">
-      <motion.div className="head" {...rise}><h2>Storybooks, read to you by Mori</h2><p>Written for small children, and for anyone who still needs one. Open a book. It's a real one from the app.</p></motion.div>
+      <Wave fill="#fffafa" /><Fireflies count={16} /><Drifter /><Drifter id="loved" size={44} className="late" />
+      <motion.div className="head" {...rise}><Words text="Storybooks, read to you by Mori" /><p>Written for small children, and for anyone who still needs one. Open a book. It's a real one from the app.</p></motion.div>
       <div className="shelf">{shelf.map((b, i) => (
         <motion.button key={b.id} className="book" onClick={() => setOpen(b)} {...rise} transition={{ ...rise.transition, delay: i * 0.1 }}
           onPointerMove={(e) => { if (calmMotion()) return; const r = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty('--rx', `${(0.5 - (e.clientY - r.top) / r.height) * 12}deg`); e.currentTarget.style.setProperty('--ry', `${((e.clientX - r.left) / r.width - 0.5) * 18}deg`); }}
@@ -163,11 +172,12 @@ function Honest() {
   const { helplines } = useDb();
   return (
     <section className="honest">
-      <motion.div {...rise}><h2>A companion, not a cure</h2>
+      <Wave fill="#2b1f4b" /><i className="blob" aria-hidden="true" /><i className="blob two" aria-hidden="true" />
+      <motion.div {...rise}><Words text="A companion, not a cure" />
         <p>Blume won't promise to fix you. You aren't broken. It can't diagnose or treat anything, and it will never replace a person who knows you or a professional who can help.</p>
         <p>Your reflections are yours. Nobody on our team can read them. <Link to="/privacy">How we handle your data</Link></p></motion.div>
       <motion.div className="lines" {...rise}><h3>If today is too heavy, please talk to someone now</h3>
-        <ul>{helplines.map((h) => <li key={h.id}><a href={`tel:${h.number.replace(/[^\d+]/g, '')}`}><Phone /><span><b>{h.number}</b>{h.name}<small>{h.region}. {h.hours}</small></span></a></li>)}</ul>
+        <ul>{helplines.map((h, i) => <motion.li key={h.id} initial={{ opacity: 0, x: 18 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: 0.25 + i * 0.12, ease: [0.05, 0.7, 0.1, 1] }}><a href={`tel:${h.number.replace(/[^\d+]/g, '')}`}><Phone /><span><b>{h.number}</b>{h.name}<small>{h.region}. {h.hours}</small></span></a></motion.li>)}</ul>
         <a href="https://findahelpline.com" target="_blank" rel="noreferrer">Find a line in another country</a></motion.div>
     </section>
   );
@@ -177,14 +187,15 @@ function Plans() {
   const { plans } = useDb(), [year, setYear] = useState(true);
   return (
     <section id="plans" className="plans">
-      <motion.div className="head" {...rise}><h2>Free when you need it most</h2><p>Reflections, breathing and helplines will never cost anything.</p>
+      <Wave fill="#f6d3de" />
+      <motion.div className="head" {...rise}><Words text="Free when you need it most" /><p>Reflections, breathing and helplines will never cost anything.</p>
         <div className="seg" role="group" aria-label="Billing"><button aria-pressed={!year} onClick={() => setYear(false)}>Monthly</button><button aria-pressed={year} onClick={() => setYear(true)}>Yearly</button></div></motion.div>
       <div className="plan-row">{plans.filter((p) => p.active).map((p, i) => {
         const saving = p.month ? Math.round((1 - p.year / (p.month * 12)) * 100) : 0;
         return (
           <motion.article key={p.id} className={`plan${p.highlight ? ' best' : ''}`} {...rise} transition={{ ...rise.transition, delay: i * 0.08 }}>
-            <h3>{p.name}</h3><p>{p.tagline}</p>
-            <div className="price"><b>{money(year ? p.year : p.month)}</b>{p.month > 0 && <span>a {year ? 'year' : 'month'}{year && saving > 0 && <em>Save {saving}%</em>}</span>}</div>
+            {p.highlight && <span className="loved">Most loved</span>}<h3>{p.name}</h3><p>{p.tagline}</p>
+            <div className="price"><motion.b key={`${year}`} initial={{ opacity: 0, y: -16, scale: 0.9 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ type: 'spring', stiffness: 380, damping: 20 }}>{money(year ? p.year : p.month)}</motion.b>{p.month > 0 && <span>a {year ? 'year' : 'month'}{year && saving > 0 && <em>Save {saving}%</em>}</span>}</div>
             <ul>{p.features.map((f) => <li key={f}><Check />{f}</li>)}</ul>
             <GetApp className={p.highlight ? 'cta' : 'cta quiet'}>{p.trialDays ? `Try ${p.trialDays} days free` : 'Start free'}</GetApp>
           </motion.article>
@@ -198,16 +209,19 @@ export default function Landing() {
   const { faqs } = useDb();
   useEffect(() => { document.title = 'Blume: you are not alone'; }, []);
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <Hero /><LeoSection /><AppTour /><Stories /><Honest /><Plans />
-      <section id="questions" className="faq"><motion.h2 {...rise}>Good questions</motion.h2>
+      <section id="questions" className="faq"><Words text="Good questions" />
         <div>{faqs.map((f) => <details key={f.id}><summary>{f.q}<ChevronDown /></summary><p>{f.a}</p></details>)}</div></section>
       <section className="ending">
-        <motion.div {...rise}><h2>Come as you are.</h2><p>We'll leave a light on.</p><GetApp>Get Blume</GetApp></motion.div>
+        <Wave fill="#fffafa" /><Fireflies count={20} color="#fff6d8" />
+        <motion.div {...rise}><Words text="Come as you are." /><p>We'll leave a light on.</p><GetApp>Get Blume</GetApp></motion.div>
         <motion.div className="meadow" initial="off" whileInView="on" viewport={{ once: true, margin: '-15%' }} onViewportEnter={(e) => (e?.target as HTMLElement | undefined)?.classList.add('grown')} aria-hidden="true">
           {Array.from({ length: 26 }, (_, i) => { const m = MOODS[(i * 4) % 15]; return <Flower key={i} type={m.flower} color={m.color} size={90 + ((i * 53) % 80)} seed={i} delay={(Math.abs(i - 13) / 13) * 0.9} />; })}
         </motion.div>
+        <motion.div className="peek left" initial={{ y: 120 }} whileInView={{ y: 0 }} viewport={{ once: true }} transition={{ delay: 1.4, type: 'spring', stiffness: 90, damping: 12 }} aria-hidden="true"><Ghost id="joyful" size={96} live /></motion.div>
+        <motion.div className="peek right" initial={{ y: 120 }} whileInView={{ y: 0 }} viewport={{ once: true }} transition={{ delay: 1.9, type: 'spring', stiffness: 90, damping: 12 }} aria-hidden="true"><Ghost id="loved" size={78} live /></motion.div>
       </section>
-    </>
+    </MotionConfig>
   );
 }
