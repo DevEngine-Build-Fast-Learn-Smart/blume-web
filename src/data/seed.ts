@@ -1,4 +1,5 @@
 import { DAY } from '../lib/format';
+import { ideasSeed, totalsSeed, worldSeed } from './world';
 import books from './books.json';
 import { pages } from './pages';
 import type { Book, Db, Payment, User } from './types';
@@ -150,6 +151,7 @@ export function seed(): Db {
       { id: 'chat', name: 'Chat with Mori', description: 'The middle tab in the app', on: true },
       { id: 'plus', name: 'Sell subscriptions', description: 'Shows plans inside the app', on: false },
     ],
+    world: worldSeed(), phraseIdeas: ideasSeed(now), worldTotals: totalsSeed(),
     settings: { maintenance: false, maintenanceText: 'Blume is resting for a moment. Your garden is safe. Please come back soon.', signUps: true, guests: true, minIos: '1.0.0', minAndroid: '1.0.0' },
   };
 }

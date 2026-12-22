@@ -1,3 +1,5 @@
+import type { PhraseIdea, WorldConfig, WorldTotals } from './world';
+
 export type Actor =
   | { kind: 'mori' }
   | { kind: 'ghost'; mood: string; face?: string; size: number }
@@ -55,5 +57,6 @@ export interface Db {
   books: Book[]; shelves: string[]; mori: Mori; notices: Notice[]; tickets: Ticket[]; deletions: Deletion[];
   pages: SitePage[]; faqs: Faq[]; site: Site; helplines: Helpline[]; waitlist: { email: string; at: number }[];
   team: Member[]; permissions: Record<Role, string[]>; audit: Entry[]; flags: Flag[];
+  world: WorldConfig; phraseIdeas: PhraseIdea[]; worldTotals: WorldTotals;
   settings: { maintenance: boolean; maintenanceText: string; signUps: boolean; guests: boolean; minIos: string; minAndroid: string };
 }

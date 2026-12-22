@@ -1,4 +1,4 @@
-import { Bell, BookOpen, ChevronsLeft, CreditCard, ExternalLink, FileText, LayoutDashboard, LifeBuoy, LogOut, Menu as MenuIcon, MessageCircleHeart, Moon, ScrollText, Search, Settings as Cog, ShieldCheck, Smartphone, Sun, Users as UsersIcon, X } from 'lucide-react';
+import { Bell, BookOpen, ChevronsLeft, CreditCard, ExternalLink, FileText, LayoutDashboard, LifeBuoy, LogOut, Menu as MenuIcon, MessageCircleHeart, Moon, ScrollText, Search, Settings as Cog, ShieldCheck, Smartphone, Sparkles, Sun, Users as UsersIcon, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { NavLink, Navigate, useLocation, Route, Routes, useNavigate } from 'react-router';
 import { Ghost } from '../shared/art';
@@ -17,11 +17,12 @@ import Subscriptions from './pages/Subscriptions';
 import Support from './pages/Support';
 import Team from './pages/Team';
 import Users from './pages/Users';
+import World from './pages/World';
 import { withBase } from '../lib/base';
 
 const nav = [
   ['', 'Overview', LayoutDashboard], ['users', 'Users', UsersIcon], ['subscriptions', 'Subscriptions', CreditCard], ['support', 'Support', LifeBuoy],
-  ['stories', 'Storybooks', BookOpen], ['mori', 'Mori AI', MessageCircleHeart], ['app', 'App store', Smartphone], ['notifications', 'Notifications', Bell], ['pages', 'Website and pages', FileText],
+  ['stories', 'Storybooks', BookOpen], ['mori', 'Mori AI', MessageCircleHeart], ['world', 'World and play', Sparkles], ['app', 'App store', Smartphone], ['notifications', 'Notifications', Bell], ['pages', 'Website and pages', FileText],
   ['team', 'Team', ShieldCheck], ['activity', 'Activity', ScrollText], ['settings', 'Settings', Cog],
 ] as const;
 
@@ -41,7 +42,7 @@ function Shell({ dark, setDark, onOut }: { dark: boolean; setDark: (v: boolean) 
     addEventListener('keydown', key);
     return () => removeEventListener('keydown', key);
   }, []);
-  const waiting: Record<string, number> = { support: db.tickets.filter((t) => t.status === 'open').length + db.deletions.filter((d) => d.status === 'new').length };
+  const waiting: Record<string, number> = { world: db.phraseIdeas.filter((i) => i.status === 'new').length, support: db.tickets.filter((t) => t.status === 'open').length + db.deletions.filter((d) => d.status === 'new').length };
   return (
     <div className={`admin${thin ? ' thin' : ''}`}>
       <aside className={open ? 'open' : ''}>
@@ -61,7 +62,7 @@ function Shell({ dark, setDark, onOut }: { dark: boolean; setDark: (v: boolean) 
         </div>
         <main><Routes>
           <Route index element={<Overview />} /><Route path="users" element={<Users />} /><Route path="subscriptions" element={<Subscriptions />} /><Route path="support" element={<Support />} />
-          <Route path="stories" element={<Books />} /><Route path="mori" element={<MoriPage />} /><Route path="app" element={<AppStore />} /><Route path="notifications" element={<Notifications />} />
+          <Route path="stories" element={<Books />} /><Route path="mori" element={<MoriPage />} /><Route path="world" element={<World />} /><Route path="app" element={<AppStore />} /><Route path="notifications" element={<Notifications />} />
           <Route path="pages" element={<Pages />} /><Route path="team" element={<Team />} /><Route path="activity" element={<Activity />} /><Route path="settings" element={<Settings />} />
           <Route path="*" element={<Navigate to="/admin" replace />} />
         </Routes></main>
@@ -80,6 +81,7 @@ function Finder({ onClose }: { onClose: () => void }) {
       ...db.users.map((u) => ({ kind: 'User', name: `${u.name}${u.email ? `, ${u.email}` : ''}`, to: `/admin/users?open=${u.id}` })),
       ...db.books.map((b) => ({ kind: 'Story', name: b.title, to: `/admin/stories?open=${b.id}` })),
       ...db.pages.map((p) => ({ kind: 'Page', name: p.title, to: `/admin/pages?open=${p.id}` })),
+      ...([['Lantern phrases', 'lanterns'], ['Letters from Mori', 'letters'], ['Games and Plus', 'games'], ['Garden, seasons and night hours', 'garden']] as const).map(([name, tab]) => ({ kind: 'World and play', name, to: `/admin/world?tab=${tab}` })),
     ];
     const s = q.trim().toLowerCase();
     return (s ? all.filter((h) => h.name.toLowerCase().includes(s)) : all.slice(0, nav.length)).slice(0, 12);

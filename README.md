@@ -27,6 +27,17 @@ Every push to `main` builds the website and puts it on GitHub Pages (`.github/wo
 | `src/lib/files.ts` | Uploaded pictures and sounds |
 | `public` | Copies of Blume's art, fonts and sounds |
 
+## World and play (shared with the app)
+
+`/admin/world` controls the lantern sky, living garden, comfort jar, letters, night corner, hold my hand and the 8 games.
+
+- **What the app reads:** the `world` object in `src/data/world.ts`. It is the exact JSON the Flutter app reads in `lib/data/models/world.dart` (`WorldConfig.fromJson`). You can see and copy it under **World and play → For the app**.
+- **Connecting a backend:**
+  - Serve that object, for example at `GET /v1/world`.
+  - Swap `DemoConfigRepository` in the app for one that fetches it.
+  - Swap `DemoLanternRepository` for the real lantern count.
+- **Totals only:** the app sends added-up counts (the `World.count` keys) and nothing anyone wrote. Jar notes, letters to the future and worry bubbles stay on the phone.
+
 ## What is pretend
 
 - Sign-in protects nothing. Real access rules must be checked on a server.
